@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shieldscan"
+version = "0.1.0"
+description = "Scan your code for security issues in 30 seconds"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [
+    { name = "ShieldScan", email = "hello@shieldscan.io" },
+]
+keywords = [
+    "security", "scanner", "sast", "code-review",
+    "secrets", "vulnerabilities", "ci-cd", "github-actions",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Testing",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://shieldscan.io"
+Repository = "https://github.com/shieldscan/shieldscan"
+Issues = "https://github.com/shieldscan/shieldscan/issues"
+Changelog = "https://github.com/shieldscan/shieldscan/blob/main/CHANGELOG.md"
+
+[project.scripts]
+shieldscan = "shieldscan.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["shieldscan*"]

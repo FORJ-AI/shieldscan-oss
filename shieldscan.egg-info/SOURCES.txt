@@ -1,0 +1,12 @@
+LICENSE
+README.md
+pyproject.toml
+shieldscan/__init__.py
+shieldscan/cli.py
+shieldscan/formatters.py
+shieldscan/scanner.py
+shieldscan.egg-info/PKG-INFO
+shieldscan.egg-info/SOURCES.txt
+shieldscan.egg-info/dependency_links.txt
+shieldscan.egg-info/entry_points.txt
+shieldscan.egg-info/top_level.txt

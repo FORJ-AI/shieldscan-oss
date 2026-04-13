@@ -1,0 +1,45 @@
+# ShieldScan Security Scan
+# Copy this file to your repo at .github/workflows/shieldscan.yml
+# It will scan every pull request for security issues.
+
+name: Security Scan
+
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+
+permissions:
+  security-events: write   # Required for SARIF upload
+  contents: read
+
+jobs:
+  shieldscan:
+    name: ShieldScan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install ShieldScan
+        run: pip install shieldscan
+
+      - name: Run ShieldScan
+        run: shieldscan scan . --format sarif > shieldscan-results.sarif
+        continue-on-error: true
+
+      - name: Upload SARIF to GitHub
+        uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: shieldscan-results.sarif
+          category: shieldscan
+
+      - name: ShieldScan Summary
+        run: shieldscan scan .
+        if: always()
