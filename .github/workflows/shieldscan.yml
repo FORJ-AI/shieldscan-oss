@@ -27,7 +27,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install ShieldScan
-        run: pip install shieldscan
+        run: pip install -e .
 
       - name: Run ShieldScan
         run: shieldscan scan . --format sarif > shieldscan-results.sarif
